@@ -1,0 +1,15 @@
+tokyonight-themes.el
+  h_76dde7977e1f21 415-431,433-438,440,529-536,564-573
+  h_76dde7977e1f21 432,439
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "10.40.1",
+  "base_commit_sha": "543beb32b1ec5301827bacab5be41b85de2a36e3",
+  "prompts": {},
+  "humans": {
+    "h_76dde7977e1f21": {
+      "author": "xuchengpeng <chuckxcp@qq.com>"
+    }
+  }
+}
