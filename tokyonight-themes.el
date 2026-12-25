@@ -34,7 +34,7 @@
 (tokyonight-themes-declare-themes)
 
 (defconst tokyonight-themes-palette-common
-  '((fringe bg-main)
+  '((fringe unspecified)
     (fg-region unspecified)
     (bg-diff-context bg-main)
 
