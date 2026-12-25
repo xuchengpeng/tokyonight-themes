@@ -4,31 +4,41 @@
 
 Tokyo Night theme was firstly published as a plugin for Visual Studio Code, now it has many [other ports](https://github.com/tokyo-night/tokyo-night-vscode-theme#other-ports).
 
-The  color palettes adapt from [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) which has four styles(day, night, storm, moon).
+The color palettes adapt from [tokyonight.nvim](https://github.com/folke/tokyonight.nvim), which has four styles (day, night, storm, moon).
+
+These themes are built on top of [modus-themes](https://github.com/protesilaos/modus-themes) (5.0 or newer).
 
 ## Install
 
-Load the theme in your configuration:
+Load a theme in your configuration:
 
 ```elisp
 (use-package tokyonight-themes
   :vc (:url "https://github.com/xuchengpeng/tokyonight-themes")
   :config
-  (tokyonight-themes-load-theme 'tokyonight-moon)
-  (keymap-global-set "<f5>" #'tokyonight-themes-toggle))
+  (setq modus-themes-to-toggle '(tokyonight-day tokyonight-moon))
+  (tokyonight-themes-take-over-modus-themes-mode 1)
+  (modus-themes-load-theme 'tokyonight-moon)
+  (keymap-global-set "<f5>" #'modus-themes-toggle))
 ```
+
+With `tokyonight-themes-take-over-modus-themes-mode` enabled, Modus commands only consider TokyoNight themes. The package also provides `tokyonight-themes-toggle`, `tokyonight-themes-select`, `tokyonight-themes-rotate`, `tokyonight-themes-load-random`, and the light/dark variants of those commands.
 
 ## Customize
 
-This theme has four color palettes, as same sa tokyonight.nvim. I have add support with some popular packages which I often use with GNU Emacs, like Corfu, vertico, orderless, dired, diff-hl, hl-todo, multiple-cursors, vundo and so on.
+The themes can be customized with palette overrides:
 
-If you like it, clone the theme, and add support for your plugins into the theme code. Also, you can use theme colors in code with `tokyonight-themes-with-colors`.
+```elisp
+(setq tokyonight-night-palette-overrides '((cursor red)))
+```
 
-For example, add support for echo-bar.
+See `modus-themes-common-palette-overrides` for the available mappings.
+
+To add support for faces of other packages or your own faces, for example:
 
 ```elisp
 (defun +themes-custom-faces (&rest _)
-  (tokyonight-themes-with-colors
+  (modus-themes-with-colors
     (custom-set-faces
      `(echo-bar-red-face ((t :foreground ,red)))
      `(echo-bar-green-face ((t :foreground ,green)))
@@ -37,5 +47,5 @@ For example, add support for echo-bar.
      `(echo-bar-magenta-face ((t :foreground ,magenta)))
      `(echo-bar-cyan-face ((t :foreground ,cyan)))
      `(echo-bar-gray-face ((t :foreground ,comment))))))
-(add-hook 'tokyonight-themes-after-load-theme-hook #'+themes-custom-faces)
+(add-hook 'modus-themes-after-load-theme-hook #'+themes-custom-faces)
 ```

@@ -1,16 +1,12 @@
-;;; tokyonight-night-theme.el --- TokyoNight Night-*- lexical-binding: t -*-
+;;; tokyonight-night-theme.el --- TokyoNight Night. -*- lexical-binding: t -*-
 ;;; Commentary:
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'tokyonight-themes t))
-    (require 'tokyonight-themes))
+(require 'tokyonight-themes)
 
-  (defvar tokyonight-night-palette
+(defconst tokyonight-night-palette
+  (modus-themes-generate-palette
+   (tokyonight-themes-generate-palette
     '((bg "#1a1b26")
       (bg-dark "#16161e")
       (bg-dark1 "#0c0e14")
@@ -40,10 +36,27 @@
       (red1 "#db4b4b")
       (teal "#1abc9c")
       (terminal-black "#414868")
-      (yellow "#e0af68"))
-    "TokyoNight night palette.")
+      (yellow "#e0af68")))
+   nil
+   nil
+   tokyonight-themes-palette-common)
+  "TokyoNight Night palette.")
 
-  (tokyonight-themes-define-theme tokyonight-night dark "TokyoNight Night"))
+(defcustom tokyonight-night-palette-overrides nil
+  "Overrides for `tokyonight-night-palette'."
+  :group 'tokyonight-themes
+  :type '(repeat (list symbol (choice symbol string)))
+  :link '(info-link "(modus-themes) Palette overrides"))
+
+(modus-themes-theme
+ 'tokyonight-night
+ 'tokyonight-themes
+ "TokyoNight Night"
+ 'dark
+ 'tokyonight-night-palette
+ nil
+ 'tokyonight-night-palette-overrides
+ 'tokyonight-themes-custom-faces)
 
 (provide 'tokyonight-night-theme)
 ;;; tokyonight-night-theme.el ends here

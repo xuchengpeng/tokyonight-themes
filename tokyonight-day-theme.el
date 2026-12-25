@@ -2,15 +2,11 @@
 ;;; Commentary:
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'tokyonight-themes t))
-    (require 'tokyonight-themes))
+(require 'tokyonight-themes)
 
-  (defvar tokyonight-day-palette
+(defconst tokyonight-day-palette
+  (modus-themes-generate-palette
+   (tokyonight-themes-generate-palette
     '((bg "#e1e2e7")
       (bg-dark "#d0d5e3")
       (bg-dark1 "#c1c9df")
@@ -40,10 +36,27 @@
       (red1 "#c64343")
       (teal "#118c74")
       (terminal-black "#a1a6c5")
-      (yellow "#8c6c3e"))
-    "TokyoNight day palette.")
+      (yellow "#8c6c3e")))
+   nil
+   nil
+   tokyonight-themes-palette-common)
+  "TokyoNight Day palette.")
 
-  (tokyonight-themes-define-theme tokyonight-day light "TokyoNight Day"))
+(defcustom tokyonight-day-palette-overrides nil
+  "Overrides for `tokyonight-day-palette'."
+  :group 'tokyonight-themes
+  :type '(repeat (list symbol (choice symbol string)))
+  :link '(info-link "(modus-themes) Palette overrides"))
+
+(modus-themes-theme
+ 'tokyonight-day
+ 'tokyonight-themes
+ "TokyoNight Day"
+ 'light
+ 'tokyonight-day-palette
+ nil
+ 'tokyonight-day-palette-overrides
+ 'tokyonight-themes-custom-faces)
 
 (provide 'tokyonight-day-theme)
 ;;; tokyonight-day-theme.el ends here
