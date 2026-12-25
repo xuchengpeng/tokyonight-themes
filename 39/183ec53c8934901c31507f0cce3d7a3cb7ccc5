@@ -1,0 +1,34 @@
+README.md
+  s_f7899bef8ab5c8::t_88de1c9c46ed54 7-9,13,19-22,25-26,29-33,35,37,41,50
+tokyonight-day-theme.el
+  s_f7899bef8ab5c8::t_4182f2823ee0b9 5,7-9,39-43,45-59
+tokyonight-moon-theme.el
+  s_f7899bef8ab5c8::t_7cb1172cc929f3 5,7-9,39-43,45-59
+tokyonight-night-theme.el
+  s_f7899bef8ab5c8::t_96dd4ac8b39a5f 1,5,7-9,39-43,45-59
+tokyonight-storm-theme.el
+  s_f7899bef8ab5c8::t_3f213e6780a86d 5,7-9,39-43,45-59
+tokyonight-themes.el
+  h_76dde7977e1f21 2-5,7,10-11,17-266,269-272,274-280,282,284-318
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "10.90.1",
+  "base_commit_sha": "39183ec53c8934901c31507f0cce3d7a3cb7ccc5",
+  "prompts": {},
+  "humans": {
+    "h_76dde7977e1f21": {
+      "author": "xuchengpeng <chuckxcp@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_f7899bef8ab5c8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5556ba6effea9XQu36Jkh7AOV",
+        "model": "DeepSeek-V4.1-Flash"
+      },
+      "human_author": "xuchengpeng <chuckxcp@qq.com>"
+    }
+  }
+}
