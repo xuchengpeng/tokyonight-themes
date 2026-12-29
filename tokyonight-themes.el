@@ -8,6 +8,7 @@
 ;;; Code:
 
 (require 'cl-lib)
+(require 'subr-x)
 (require 'modus-themes)
 
 (defgroup tokyonight-themes nil
@@ -40,7 +41,7 @@
 
     (bg-tab-bar bg-alt)
     (bg-tab-current bg-main)
-    (bg-tab-other bg-dim)
+    (bg-tab-other fg-gutter)
 
     (fg-link-symbolic cyan)
     (underline-link teal)
