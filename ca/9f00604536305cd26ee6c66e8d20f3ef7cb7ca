@@ -1,0 +1,20 @@
+tokyonight-themes.el
+  s_f7899bef8ab5c8::t_0fa2c79dcd0f6b 85-87,89,91-92
+  s_f7899bef8ab5c8::t_db86ea4dbb1586 95,97,99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "11.20.1",
+  "base_commit_sha": "ca9f00604536305cd26ee6c66e8d20f3ef7cb7ca",
+  "prompts": {},
+  "sessions": {
+    "s_f7899bef8ab5c8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5556ba6effea9XQu36Jkh7AOV",
+        "model": "DeepSeek-V4.1-Flash"
+      },
+      "human_author": "xuchengpeng <chuckxcp@qq.com>"
+    }
+  }
+}
