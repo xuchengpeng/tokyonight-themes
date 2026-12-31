@@ -14,7 +14,7 @@ Load a theme in your configuration:
 
 ```elisp
 (use-package tokyonight-themes
-  :vc (:url "https://github.com/xuchengpeng/tokyonight-themes")
+  :vc (:url "https://github.com/xucp/tokyonight-themes")
   :config
   (setq modus-themes-to-toggle '(tokyonight-day tokyonight-moon))
   (tokyonight-themes-take-over-modus-themes-mode 1)
